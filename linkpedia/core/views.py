@@ -2,12 +2,12 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login as auth_login, logout as auth_logout
 from django.contrib.auth.decorators import login_required
 
-# Ajustado: Importando tudo corretamente de dentro do seu app 'core'
+
 from core.models import LinkModel  
 from core.forms import LoginForm, LinkForm  
 
 def login(request):
-    # Forma mais limpa e recomendada pelo Django para checar se o usuário já está logado
+    
     if request.user.is_authenticated:
         return redirect("home")
         
@@ -17,7 +17,7 @@ def login(request):
             auth_login(request, form.user)
             return redirect("home")
             
-        # Corrigido: Agora o template vai receber os erros do formulário E o seu aviso de erro
+    
         context = {
             'form': form,
             'acesso_negado': True
@@ -34,7 +34,7 @@ def logout(request):
 
 @login_required
 def home(request):
-    # Mostra todos os links cadastrados na tela inicial
+    
     links = LinkModel.objects.all()
     context = {'links': links}
     return render(request, 'index.html', context)

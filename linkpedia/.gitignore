@@ -1,0 +1,5 @@
+*.sqlite3
+.coverage
+htmlcov/
+*.pyc
+__pycache__/
