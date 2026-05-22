@@ -3,6 +3,7 @@ from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.forms import ModelForm
+from core.models import LinkModel  # Importando o seu modelo de links
 
 class LoginForm(ModelForm):
     class Meta:
@@ -46,3 +47,16 @@ class LoginForm(ModelForm):
                 raise ValidationError("Senha incorreta para o e-mail informado.")
 
             self.user = user
+
+# --- ADICIONADO: Seu formulário de Links que estava faltando ---
+class LinkForm(ModelForm):
+    class Meta:
+        model = LinkModel
+        fields = '__all__'  # Isso traz todos os campos do seu LinkModel automaticamente
+        
+        # Opcional: Se quiser estilizar os campos do LinkForm com Bootstrap igual fez no Login, 
+        # você pode descomentar e ajustar as linhas abaixo:
+        # widgets = {
+        #     'nome': forms.TextInput(attrs={'class': 'form-control'}),
+        #     'url': forms.URLInput(attrs={'class': 'form-control'}),
+        # }

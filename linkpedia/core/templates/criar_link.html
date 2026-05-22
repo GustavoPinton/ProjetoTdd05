@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Link</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #1a3038; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .custom-card {
+            background-color: #f8f9fa;
+            border-radius: 20px; 
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.3);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 550px;
+        }
+        .btn-custom-blue {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            transition: background-color 0.2s;
+        }
+        .btn-custom-blue:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="custom-card mx-3">
+        <h2 class="text-center fw-bold mb-4" style="color: #333;">Novo Cadastro</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="id_titulo" class="form-label fw-semibold text-secondary">Título do Link</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white text-muted"><i class="fa-solid fa-heading"></i></span>
+                    <input type="text" name="titulo" id="id_titulo" class="form-control" placeholder="Ex: Portal CPS" required max_length="150">
+                </div>
+                {% if form.titulo.errors %}
+                    <div class="text-danger small mt-1">{{ form.titulo.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_link" class="form-label fw-semibold text-secondary">Endereço (URL)</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white text-muted"><i class="fa-solid fa-link"></i></span>
+                    <input type="url" name="link" id="id_link" class="form-control" placeholder="https://exemplo.com" required max_length="500">
+                </div>
+                {% if form.link.errors %}
+                    <div class="text-danger small mt-1">{{ form.link.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-4">
+                <label for="id_observacao" class="form-label fw-semibold text-secondary">Observações</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white text-muted"><i class="fa-solid fa-comment-dots"></i></span>
+                    <textarea name="observacao" id="id_observacao" class="form-control" rows="3" placeholder="Insira notas ou observações adicionais (opcional)"></textarea>
+                </div>
+                {% if form.observacao.errors %}
+                    <div class="text-danger small mt-1">{{ form.observacao.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-custom-blue py-2.5 fw-semibold fs-5 rounded-3">
+                    <i class="fa-solid fa-plus me-2"></i>Salvar Registro
+                </button>
+                <a href="{% url 'home' %}" class="btn btn-outline-secondary py-2 fw-semibold rounded-3 mt-1">
+                    Voltar ao Painel
+                </a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
